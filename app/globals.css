@@ -95,12 +95,11 @@ a.image-tile:hover > img { transform: scale(1.025); }
 .hero-copy { bottom: 38px; left: 38px; }
 .hero-copy h2 { font-size: clamp(42px, 5.3vw, 79px); }
 .hero-copy .button { margin-top: 5px; }
-.hero-index { position: absolute; bottom: 38px; right: 32px; font-size: 10px; letter-spacing: 2px; }
 .tile-link { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 11px; font-weight: 600; line-height: 1.5; }
 .home-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
-.running-tile, .street-tile, .statement-tile { grid-column: span 2; }
-.running-tile { min-height: 440px; }
-.street-tile, .statement-tile { min-height: 345px; }
+.sneaker-tile, .detail-tile, .statement-tile { grid-column: span 2; }
+.sneaker-tile { min-height: 440px; }
+.detail-tile, .statement-tile { min-height: 345px; }
 .statement-tile { position: relative; overflow: hidden; display: flex; align-items: flex-start; flex-direction: column; padding: 34px; background: #f2f1ee; }
 .statement-tile h3 { font-family: var(--heading-font); font-size: clamp(38px, 4.4vw, 67px); font-weight: 900; line-height: .98; letter-spacing: -1px; margin-top: 18px; }
 .statement-tile > p { font-size: 11px; color: #626262; line-height: 1.7; margin-top: 16px; }
@@ -128,8 +127,8 @@ a.image-tile:hover > img { transform: scale(1.025); }
 .collection-note > p:not(.eyebrow) { max-width: 450px; margin: 0 auto 20px; color: #666; font-size: 12px; line-height: 1.8; }
 .explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .explore-lead { grid-column: span 2; min-height: 525px; }
-.explore-training { min-height: 525px; }
-.explore-training .tile-copy h2 { font-size: clamp(34px, 3.3vw, 52px); }
+.explore-studio { min-height: 525px; }
+.explore-studio .tile-copy h2 { font-size: clamp(34px, 3.3vw, 52px); }
 .explore-style { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; background: #f0f0ee; min-height: 340px; overflow: hidden; }
 .explore-style > div:first-child { padding: 30px; display: flex; flex-direction: column; z-index: 1; }
 .explore-style h2 { font-family: var(--heading-font); font-size: clamp(40px, 4.5vw, 65px); line-height: 1; font-weight: 900; letter-spacing: -1px; margin: 18px 0; }
@@ -145,15 +144,18 @@ a.image-tile:hover > img { transform: scale(1.025); }
 .field-note h3 { font-family: var(--heading-font); font-size: clamp(28px, 3vw, 42px); font-weight: 900; line-height: 1.05; margin-top: 13px; letter-spacing: -.8px; }
 .note-body p { max-width: 540px; font-size: 13px; line-height: 1.85; color: #666; margin-bottom: 15px; }
 .note-body .text-link { margin-top: 6px; }
-.shop-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+.shop-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 25px; }
 .chip { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 8px 18px; font-size: 11px; line-height: 1.4; font-weight: 600; border: 1px solid var(--line); border-radius: 2px; background: white; transition: background .2s, color .2s; }
 .chip:hover { background: #f3f3f3; }
 .chip[aria-pressed="true"] { background: #151515; color: white; border-color: #151515; }
 .shop-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.shop-toolbar > p, .shop-toolbar button { font-size: 11px; }
+.shop-toolbar > p { color: #737373; }
 .shop-toolbar label { display: flex; gap: 10px; align-items: center; font-size: 11px; }
 .shop-toolbar select { font-size: 11px; background: white; border: 1px solid var(--line); padding: 9px 30px 9px 11px; min-height: 36px; }
 .shop-layout { display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 30px; margin-bottom: 70px; }
 .shop-filters { min-width: 0; }
+.shop-filters[hidden] { display: none; }
 .shop-filters > h2 { font-size: 13px; font-weight: 700; margin-bottom: 22px; }
 .filter-group { border: 0; border-bottom: 1px solid var(--line); padding: 0 0 22px; margin: 0 0 22px; min-width: 0; }
 .filter-group legend, .filter-group h3 { font-size: 12px; font-weight: 700; margin-bottom: 16px; }
@@ -164,6 +166,7 @@ a.image-tile:hover > img { transform: scale(1.025); }
 .price-fields label { display: flex; flex: 1; min-width: 0; flex-direction: column; font-size: 10px; color: #666; gap: 5px; }
 .price-fields input { width: 100%; min-width: 0; border: 1px solid #d6d6d6; background: #fff; padding: 8px; color: #151515; font-size: 11px; }
 .price-slider { width: 100%; accent-color: #151515; cursor: pointer; }
+.filter-group > label:not(.filter-option) { display: block; font-size: 10px; color: #666; margin-top: 12px; }
 .shop-results { min-width: 0; }
 .shop-results > .muted { font-size: 11px; margin-bottom: 20px; }
 .shop-results .product-grid { gap: 30px 14px; }
@@ -174,6 +177,7 @@ a.image-tile:hover > img { transform: scale(1.025); }
 .shop-promo h2, .shop-promo h3 { font-family: var(--heading-font); font-weight: 900; font-size: clamp(35px, 3.5vw, 52px); line-height: 1; margin: 12px 0; letter-spacing: -1px; }
 .shop-promo p:not(.eyebrow) { font-size: 11px; line-height: 1.6; margin-bottom: 18px; }
 .shop-promo a { width: fit-content; }
+.shop-promo > div > span:last-child { font-size: 11px; font-weight: 600; }
 .shop-filters > .button, .shop-filters > button { font-size: 10px; }
 .empty-state { padding: 64px 24px; border: 1px solid var(--line); text-align: center; background: #fafafa; margin-bottom: 40px; }
 .empty-state h2 { font-family: var(--heading-font); font-size: 36px; line-height: 1.1; font-weight: 900; margin-bottom: 12px; }
@@ -206,14 +210,14 @@ a.image-tile:hover > img { transform: scale(1.025); }
   .shop-results .product-grid { gap: 26px 10px; }
   .shop-results .card-cart-button { font-size: 9px; }
   .product-badge { font-size: 8px; left: 8px; top: 9px; padding: 4px; }
-  .running-tile { min-height: 360px; }
+  .sneaker-tile { min-height: 360px; }
   .statement-arrow { font-size: 95px; right: 19px; top: 76px; }
-  .statement-tile, .street-tile { min-height: 320px; }
+  .statement-tile, .detail-tile { min-height: 320px; }
   .statement-tile { padding: 27px; }
   .tile-copy { left: 25px; bottom: 25px; }
   .hero-copy { bottom: 32px; left: 32px; }
   .home-finish > div { padding: 35px; }
-  .collection-campaign, .explore-lead, .explore-training { min-height: 470px; }
+  .collection-campaign, .explore-lead, .explore-studio { min-height: 470px; }
   .explore-style > div:first-child, .explore-quote { padding: 25px; }
   .explore-style { min-height: 320px; }
   .footer-grid { grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 22px; }
@@ -264,17 +268,16 @@ a.image-tile:hover > img { transform: scale(1.025); }
   .hero-topline > span:last-child { max-width: 100px; text-align: right; }
   .hero-copy { left: 23px; bottom: 29px; }
   .hero-copy h2 { font-size: clamp(39px, 9.5vw, 62px); }
-  .hero-index { right: 20px; bottom: 23px; font-size: 8px; }
   .button { font-size: 10px; gap: 18px; padding: 12px 17px; }
   .editorial-section { margin: 43px 0; }
   .section-heading { gap: 16px; margin-bottom: 22px; }
   .section-heading h2 { font-size: 29px; letter-spacing: -.7px; }
   .section-heading .text-link { font-size: 9px; gap: 10px; }
   .home-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 12px; }
-  .running-tile { min-height: 400px; }
+  .sneaker-tile { min-height: 400px; }
   .tile-copy { left: 24px; right: 24px; bottom: 25px; }
   .tile-copy h3 { font-size: 45px; }
-  .statement-tile, .street-tile { min-height: 330px; }
+  .statement-tile, .detail-tile { min-height: 330px; }
   .statement-tile h3 { font-size: 53px; }
   .statement-arrow { right: 35px; top: 76px; font-size: 105px; }
   .product-info h3 { font-size: 11px; }
@@ -303,8 +306,8 @@ a.image-tile:hover > img { transform: scale(1.025); }
   .explore-grid { grid-template-columns: 1fr; }
   .explore-lead, .explore-style { grid-column: auto; }
   .explore-lead { min-height: 470px; }
-  .explore-training { min-height: 380px; }
-  .explore-training .tile-copy h2 { font-size: 47px; }
+  .explore-studio { min-height: 380px; }
+  .explore-studio .tile-copy h2 { font-size: 47px; }
   .explore-style { min-height: 310px; }
   .explore-style > div:first-child { padding: 25px 0 25px 23px; }
   .explore-style h2 { font-size: 40px; }
@@ -324,7 +327,6 @@ a.image-tile:hover > img { transform: scale(1.025); }
   .chip { padding: 7px 13px; font-size: 10px; }
   .shop-layout { gap: 25px; margin-bottom: 44px; }
   .shop-filters { grid-template-columns: 1fr 1fr; column-gap: 20px; }
-  .shop-filters > .filter-group:last-of-type { grid-column: 1 / -1; }
   .price-fields { max-width: 300px; }
   .price-slider { max-width: 300px; display: block; }
   .shop-filters > .button { margin-top: 10px; }

@@ -38,6 +38,8 @@ Ein späterer Account-/Backend-Anschluss kann die Persistenz in den Providern er
 
 Vorhandene Befehle: `npm run lint` und `npm run build` (alternativ die entsprechenden Bun-Scripts). Ein automatisiertes Testframework ist derzeit nicht eingerichtet. Für Funktionsprüfungen: Kategorie-Links, beide Preisgrenzen einschließlich exakter Centwerte, leere Trefferliste und Reset, Sortierung, Likes auf mehreren Seiten, Neuladen/Tab-Synchronisierung, Entfernung und Übernahme in den Warenkorb prüfen. Zusätzlich Mobilansicht, Tastaturbedienung und blockierten Browser-Speicher prüfen.
 
+Bei dieser Umsetzung im installierten Headless-Chrome geprüft: alle 13 Produkte, sechs Treffer bis 75 €, vier Treffer im inklusiven Bereich 64,99–75 €, Kategorie-Links (sieben Sneaker/sechs Studio-Motion-Produkte), keine Treffer/Reset, beide Preissortierungen, Likes nach Neuladen und Entfernen, Warenkorb-Übernahme, ungültige/duplizierte gespeicherte IDs und blockierter Speicher. Die mobile Shop-Ansicht mit 390 px hat zwei Produktspalten ohne horizontalen Überlauf; die Filter lassen sich ein- und ausblenden. Eine echte Stripe-Zahlung wurde nicht ausgelöst.
+
 ---
 
 # Warenkorb & Bezahlsystem mit Stripe
