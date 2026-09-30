@@ -17,6 +17,7 @@ type CartContextValue = {
     totalQuantity: number
     totalInCents: number
     isLoaded: boolean
+    persistenceAvailable: boolean
     addItem: (productId: string, quantity?: number) => void
     removeItem: (productId: string) => void
     updateQuantity: (productId: string, quantity: number) => void
@@ -48,6 +49,7 @@ const readStoredCart = (): CartItem[] => {
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     const [items, setItems] = useState<CartItem[]>([])
     const [isLoaded, setIsLoaded] = useState(false)
+    const [persistenceAvailable, setPersistenceAvailable] = useState(true)
 
     // Warenkorb nach dem ersten Rendern aus dem localStorage laden
     useEffect(() => {
@@ -59,7 +61,13 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     // Jede Änderung im localStorage speichern
     useEffect(() => {
         if (!isLoaded) return
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+        try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+        } catch {
+            // Der Warenkorb bleibt bei blockiertem Browser-Speicher in dieser Sitzung nutzbar.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setPersistenceAvailable(false)
+        }
     }, [items, isLoaded])
 
     const addItem = useCallback((productId: string, quantity = 1) => {
@@ -106,12 +114,13 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
             totalQuantity: lines.reduce((sum, line) => sum + line.quantity, 0),
             totalInCents: lines.reduce((sum, line) => sum + line.quantity * line.product.priceInCents, 0),
             isLoaded,
+            persistenceAvailable,
             addItem,
             removeItem,
             updateQuantity,
             clearCart,
         }
-    }, [items, isLoaded, addItem, removeItem, updateQuantity, clearCart])
+    }, [items, isLoaded, persistenceAvailable, addItem, removeItem, updateQuantity, clearCart])
 
     return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

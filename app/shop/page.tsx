@@ -1,26 +1,22 @@
-import Navbar from '../../components/Navbar'
-import Card from '../../components/Card'
-import { formatPrice, getProductsByCategory } from '../../lib/products'
+import type { Metadata } from "next"
+import ShopCatalog from "../../components/ShopCatalog"
+import { parseCatalogCategory } from "../../lib/catalog"
 
-const products = getProductsByCategory("shop")
-
-const Shop = () => {
-    return (
-        <div>
-            <Navbar />
-            <div className="flex flex-wrap gap-5">
-                {products.map((product) => (
-                    <Card
-                        key={product.id}
-                        productId={product.id}
-                        name={product.name}
-                        price={formatPrice(product.priceInCents)}
-                        image={product.image}
-                    />
-                ))}
-            </div>
-        </div>
-    )
+export const metadata: Metadata = {
+    title: "Shop",
+    description: "Sneaker und Studio Motion. Entdecke alle Produkte und finde deinen Look mit dem passenden Preisfilter.",
 }
 
-export default Shop
+export default async function Shop({ searchParams }: PageProps<"/shop">) {
+    const params = await searchParams
+    const category = parseCatalogCategory(params.category)
+    return (
+        <main className="page-shell">
+            <header className="page-heading md:flex md:items-center md:justify-between md:gap-10">
+                <div><p className="eyebrow">DEIN NÄCHSTER MOVE</p><h1>SHOP ALL.</h1></div>
+                <p className="md:max-w-xs">Sneaker und Studio Motion für deinen Alltag. Finde deinen eigenen Rhythmus. Und den Look, der mitgeht.</p>
+            </header>
+            <ShopCatalog key={category} initialCategory={category} />
+        </main>
+    )
+}

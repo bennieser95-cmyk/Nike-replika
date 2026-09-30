@@ -1,9 +1,6 @@
-import Navbar from "../../../components/Navbar"
-
 const CancelPage = () => {
     return (
         <div>
-            <Navbar />
             <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-16 text-center">
                 <h1 className="text-3xl font-bold">Bezahlung abgebrochen</h1>
                 <p>Keine Sorge – es wurde nichts berechnet. Dein Warenkorb ist noch da.</p>
