@@ -1,4 +1,46 @@
-# Warenkorb & Bezahlsystem mit Stripe – Dokumentation
+# Storefront, Merkliste & Checkout – Dokumentation
+
+## Design und Seiten
+
+- **Farben:** Weiß als Hintergrund, Schwarz für Text und Flächen, Orange für Akzente, Fokus und aktive Herzen. Die gemeinsamen Styles liegen in `app/globals.css`; responsive Raster erhalten das Kacheldesign auch auf kleinen Displays.
+- **Home `/`:** große Studio-Motion-Kampagne, Sneaker-/Outfit-Kacheln, ausgewählte Produkte und Links zu Shop, Collections und Explore.
+- **Shop `/shop`:** alle 13 vorhandenen Produkte, Kategorieauswahl, inklusive Preisgrenzen, Sortierung und redaktionelle Kachel. Die Anzahl wird aus dem tatsächlichen Ergebnis berechnet; keine erfundene Produktzahl oder funktionslose „Mehr laden“-Schaltfläche.
+- **Collections `/collections`:** Kampagnen und Studio-Motion-Produkte; **Explore `/explore`:** redaktionelle Kacheln und Inhalte mit passenden Shop-Verknüpfungen.
+- **Liked `/liked`:** eigene Merkliste mit Herzen zum Entfernen und „In den Warenkorb“-Aktionen. Eine leere Liste verlinkt zurück zum Shop.
+- Navigation und Footer kommen genau einmal aus `app/layout.tsx`. Frauen-, Kinder-, Sale-, Größen- und Technologieangebote ohne Katalogdaten sowie Schein-Newsletter werden nicht angeboten.
+- Die sichtbare Shop-Vorlage dient als Layoutreferenz. Die weiteren verlinkten Referenzen waren nicht abrufbar; Home, Collections und Explore führen deshalb dieselbe Gestaltungssprache fort, ohne eine pixelgenaue Übereinstimmung zu behaupten.
+
+## Bilder und Austausch
+
+Alle Homepage-Bilder liegen lokal unter `public/Home/`, einschließlich eigener, verkleinerter Produktkopien. Die übrigen Seiten verwenden `public/products/`. Die Original-Produktfotos bleiben unverändert. Ergänzte Kampagnenbilder in `public/products/editorial/` und Home-Kacheln sind optimierte Ausschnitte vorhandener Katalogbilder, keine neuen Produktvarianten.
+
+Externe Fotodownloads waren in der Arbeitsumgebung nicht erreichbar. Deshalb wurden ausschließlich vorhandene Repository-Bilder verwendet. Neue freigegebene Kampagnenfotos können später die lokalen Dateien ersetzen. Aufnahmen für die Homepage nach `public/Home/`, für alle anderen Seiten nach `public/products/` legen, Pfade und Alternativtexte anpassen; keine externen Bildserver notwendig.
+
+## Preisfilter und Erweiterungspunkte
+
+- `lib/products.ts` bleibt die einzige Produkt- und Preisquelle für Anzeige und serverseitigen Checkout. Bestehende IDs und Preise sind unverändert.
+- `lib/catalog.ts` bündelt die verfügbaren Kategorien, ihre URL-Auswertung, die Sortiertypen und die reine Funktion `filterProducts`. `components/ShopCatalog.tsx` enthält die interaktive Oberfläche.
+- Zwei beschriftete, per Tastatur bedienbare Slider und zwei Euro-Eingaben begrenzen Mindest- und Höchstpreis. Intern wird in ganzen Cent gerechnet und **inklusive** beider Grenzen gefiltert. Werte werden auf die Kataloggrenzen begrenzt; die Grenzen können sich nicht kreuzen. Die Obergrenze wird automatisch aus dem höchsten Katalogpreis auf volle zehn Euro aufgerundet.
+- Kategorien und Preisbereich wirken gemeinsam. „Filter zurücksetzen“ setzt beides zurück. „Empfohlen“ behält die Katalogreihenfolge; auf- und absteigende Preise verändern den Originalkatalog nicht.
+- `/shop?category=shop` öffnet die Sneaker-Auswahl, `/shop?category=collections` Studio Motion. Unbekannte Kategorien öffnen alle Produkte. Interaktive Änderungen bleiben lokal auf der Seite, sie werden nicht in der URL oder im Browser-Speicher persistiert.
+- Für neue Produkte einen Eintrag in `lib/products.ts` mit stabiler ID, Centpreis, Bildpfad und Kategorie ergänzen. Die Produkte erscheinen automatisch im Shop, Filter, Likes und Checkout. Kuratierte Homepage-Kacheln und ihre Bildkopien werden separat gepflegt.
+- Zusätzliche Filter erst aktivieren, wenn verlässliche Produktdaten vorliegen: den Typ `Product` erweitern (z. B. Größen, Farben oder Sportart), Daten eintragen, `CatalogFilters` und `filterProducts` ergänzen, danach die zugehörigen beschrifteten Controls in `ShopCatalog` hinzufügen. Bis dahin gibt es keine scheinbar funktionierenden Filter.
+
+## Merkliste und Warenkorb
+
+`LikedProvider` ist global eingebunden. `Card` zeigt den aktuellen Zustand mit `aria-pressed` und deaktiviert das Herz bis nach der Hydration. Gespeichert werden ausschließlich gültige, eindeutige Produkt-IDs unter `nike-replika-liked` im `localStorage`; gelöschte Produkte und beschädigte Daten werden beim Laden ignoriert. Änderungen werden zwischen Tabs über Storage-Events synchronisiert. Es handelt sich um eine **browserlokale Merkliste**, nicht um Benutzerkonten oder eine geräteübergreifende Speicherung.
+
+`/liked` verwendet dieselbe Produktkarte wie der Shop. „In den Warenkorb“ nutzt den bestehenden `CartProvider`, zeigt eine Bestätigung und respektiert das Limit von zehn Stück pro Produkt. Das Produkt bleibt dabei gemerkt. Herzen und Navbar-Zähler aktualisieren sich direkt. Blockierter Browser-Speicher führt zu einem Hinweis auf der Merkliste bzw. im Warenkorb; die Funktionen bleiben bis zum Neuladen im Arbeitsspeicher nutzbar.
+
+Ein späterer Account-/Backend-Anschluss kann die Persistenz in den Providern ersetzen, ohne Karten oder Seiten umzubauen. Checkout-Preise weiterhin ausschließlich serverseitig aus dem Katalog lesen.
+
+## Prüfungen
+
+Vorhandene Befehle: `npm run lint` und `npm run build` (alternativ die entsprechenden Bun-Scripts). Ein automatisiertes Testframework ist derzeit nicht eingerichtet. Für Funktionsprüfungen: Kategorie-Links, beide Preisgrenzen einschließlich exakter Centwerte, leere Trefferliste und Reset, Sortierung, Likes auf mehreren Seiten, Neuladen/Tab-Synchronisierung, Entfernung und Übernahme in den Warenkorb prüfen. Zusätzlich Mobilansicht, Tastaturbedienung und blockierten Browser-Speicher prüfen.
+
+---
+
+# Warenkorb & Bezahlsystem mit Stripe
 
 Diese Datei erklärt, **was gebaut wurde**, **was jede Datei macht** und **wie du Stripe einrichtest und verbindest**.
 
@@ -62,7 +104,7 @@ CartProvider (localStorage)  ──►  Zähler in der Navbar zeigt die Anzahl
 | `app/checkout/success/ClearCart.tsx` | Kleine Client-Komponente, die den Warenkorb leert, wenn die Zahlung bestätigt ist. |
 | `app/checkout/cancel/page.tsx` | Seite für abgebrochene Zahlungen (mit Link zurück zum Warenkorb). |
 | `.env.example` | Vorlage für die Umgebungsvariablen (`STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`). |
-| `Doc.md` | Diese Dokumentation. |
+| `doc.md` | Diese Dokumentation. |
 
 ### Geänderte Dateien
 

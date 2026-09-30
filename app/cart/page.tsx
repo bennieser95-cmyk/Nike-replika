@@ -1,11 +1,10 @@
 "use client"
 import { useState } from "react"
-import Navbar from "../../components/Navbar"
 import { useCart } from "../../components/CartProvider"
 import { MAX_QUANTITY_PER_ITEM, formatPrice } from "../../lib/products"
 
 const CartPage = () => {
-    const { lines, items, totalInCents, totalQuantity, isLoaded, updateQuantity, removeItem, clearCart } = useCart()
+    const { lines, items, totalInCents, totalQuantity, isLoaded, persistenceAvailable, updateQuantity, removeItem, clearCart } = useCart()
     const [isRedirecting, setIsRedirecting] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
@@ -31,9 +30,9 @@ const CartPage = () => {
 
     return (
         <div>
-            <Navbar />
             <div className="mx-auto w-full max-w-4xl px-4 py-8">
                 <h1 className="text-3xl font-bold mb-6">Warenkorb</h1>
+                {!persistenceAvailable && <p role="status" className="mb-4">Dein Browser erlaubt das Speichern gerade nicht. Der Warenkorb bleibt nur bis zum Neuladen erhalten.</p>}
 
                 {!isLoaded ? (
                     <p className="text-gray-500">Warenkorb wird geladen…</p>

@@ -1,4 +1,3 @@
-import Navbar from "../../../components/Navbar"
 import ClearCart from "./ClearCart"
 import { formatPrice } from "../../../lib/products"
 import { getStripe } from "../../../lib/stripe"
@@ -23,7 +22,6 @@ const SuccessPage = async ({ searchParams }: PageProps<"/checkout/success">) => 
 
     return (
         <div>
-            <Navbar />
             <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-16 text-center">
                 {paid ? (
                     <>
