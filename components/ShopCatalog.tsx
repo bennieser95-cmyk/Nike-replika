@@ -7,6 +7,32 @@ import Card from "./Card"
 import { formatPrice, products } from "../lib/products"
 import { catalogCategories, catalogPriceLimit, filterProducts, type CatalogCategory, type CatalogSort } from "../lib/catalog"
 
+function PriceField({ id, label, value, min, max, onCommit }: {
+    id: string
+    label: string
+    value: number
+    min: number
+    max: number
+    onCommit: (cents: number) => void
+}) {
+    const [draft, setDraft] = useState<string | null>(null)
+
+    return (
+        <label htmlFor={id}>{label}
+            <input id={id} type="number" min={min / 100} max={max / 100} step="0.01"
+                value={draft ?? value / 100}
+                onChange={(event) => setDraft(event.target.value)}
+                onBlur={(event) => {
+                    if (event.target.value !== "") onCommit(event.target.valueAsNumber * 100)
+                    setDraft(null)
+                }}
+                onKeyDown={(event) => {
+                    if (event.key === "Enter") event.currentTarget.blur()
+                }} />
+        </label>
+    )
+}
+
 export default function ShopCatalog({ initialCategory }: { initialCategory: CatalogCategory }) {
     const [category, setCategory] = useState(initialCategory)
     const [minPrice, setMinPrice] = useState(0)
@@ -71,14 +97,10 @@ export default function ShopCatalog({ initialCategory }: { initialCategory: Cata
                     <fieldset className="filter-group">
                         <legend>Preis</legend>
                         <div className="price-fields">
-                            <label htmlFor="min-price">Von (€)
-                                <input id="min-price" type="number" min={0} max={maxPrice / 100} step="0.01"
-                                    value={minPrice / 100} onChange={(event) => updatePrice("min", event.target.valueAsNumber * 100)} />
-                            </label>
-                            <label htmlFor="max-price">Bis (€)
-                                <input id="max-price" type="number" min={minPrice / 100} max={catalogPriceLimit / 100} step="0.01"
-                                    value={maxPrice / 100} onChange={(event) => updatePrice("max", event.target.valueAsNumber * 100)} />
-                            </label>
+                            <PriceField id="min-price" label="Von (€)" value={minPrice} min={0} max={maxPrice}
+                                onCommit={(value) => updatePrice("min", value)} />
+                            <PriceField id="max-price" label="Bis (€)" value={maxPrice} min={minPrice} max={catalogPriceLimit}
+                                onCommit={(value) => updatePrice("max", value)} />
                         </div>
                         <label htmlFor="min-price-slider">Mindestpreis: {formatPrice(minPrice)}</label>
                         <input id="min-price-slider" className="price-slider" type="range"
