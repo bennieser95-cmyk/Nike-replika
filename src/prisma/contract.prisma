@@ -1,0 +1,119 @@
+// use prisma-8
+
+model User {
+  id        String            @id @default(uuid())
+  clerkId   String            @unique
+  email     String?           @unique
+  name      String?
+  firstName String?
+  lastName  String?
+  imageUrl  String?
+  clerkUpdatedAt TimestamptzString?
+  createdAt TimestamptzString @default(now())
+  updatedAt TimestamptzString @default(now())
+
+  @@map("users")
+}
+
+enum PaymentStatus {
+  @@type("pg/text@1")
+  pending = "pending"
+  paid = "paid"
+  failed = "failed"
+  refunded = "refunded"
+}
+
+model Order {
+  id String @id @default(uuid())
+  userId String?
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email String?
+  customerName String?
+  customerPhone String?
+  status PaymentStatus @default(pending)
+  subtotalInCents Int
+  discountInCents Int @default(0)
+  shippingInCents Int @default(0)
+  taxInCents Int @default(0)
+  totalInCents Int
+  currency String
+  shippingName String?
+  shippingLine1 String?
+  shippingLine2 String?
+  shippingCity String?
+  shippingState String?
+  shippingPostalCode String?
+  shippingCountry String?
+  createdAt TimestamptzString @default(now())
+  updatedAt TimestamptzString @default(now())
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id String @id @default(uuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  stripeLineItemId String
+  productId String
+  name String
+  quantity Int
+  unitPriceInCents Int
+  subtotalInCents Int
+  totalInCents Int
+
+  @@unique([orderId, stripeLineItemId])
+  @@check(expression: "quantity > 0", name: "order_item_quantity_positive")
+  @@check(expression: "\"unitPriceInCents\" >= 0 AND \"subtotalInCents\" >= 0 AND \"totalInCents\" >= 0", name: "order_item_amounts_nonnegative")
+  @@map("order_items")
+}
+
+model Payment {
+  id String @id @default(uuid())
+  orderId String @unique
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  stripeSessionId String @unique
+  stripePaymentIntentId String? @unique
+  stripeChargeId String? @unique
+  stripeCustomerId String?
+  stripeBalanceTransactionId String?
+  status PaymentStatus @default(pending)
+  stripeStatus String
+  amountTotalInCents Int
+  amountReceivedInCents Int @default(0)
+  amountRefundedInCents Int @default(0)
+  currency String
+  paymentMethodType String?
+  cardBrand String?
+  cardLast4 String?
+  receiptUrl String?
+  receiptNumber String?
+  failureCode String?
+  failureMessage String?
+  feeInCents Int?
+  netInCents Int?
+  balanceCurrency String?
+  livemode Boolean
+  revision Int @default(0)
+  paidAt TimestamptzString?
+  createdAt TimestamptzString @default(now())
+  updatedAt TimestamptzString @default(now())
+
+  @@check(expression: "\"amountTotalInCents\" >= 0 AND \"amountReceivedInCents\" >= 0 AND \"amountRefundedInCents\" >= 0 AND \"amountRefundedInCents\" <= \"amountReceivedInCents\"", name: "payment_amounts_valid")
+  @@map("payments")
+}
+
+model WebhookEvent {
+  id String @id
+  provider String
+  eventType String
+  subjectId String
+  occurredAt TimestamptzString
+  processedAt TimestamptzString @default(now())
+
+  @@index([provider, subjectId, eventType])
+  @@map("webhook_events")
+}
+

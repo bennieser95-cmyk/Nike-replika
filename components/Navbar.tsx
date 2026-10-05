@@ -1,9 +1,10 @@
 "use client"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs"
 import { useCart } from "./CartProvider"
 import { useLiked } from "./LikedProvider"
-import { BagIcon, HeartIcon } from "./Icons"
+import { BagIcon, HeartIcon, UserIcon, UserPlusIcon } from "./Icons"
 
 const Navbar = () => {
     const { totalQuantity } = useCart()
@@ -29,6 +30,21 @@ const Navbar = () => {
                     <BagIcon />
                     {totalQuantity > 0 && <span className="count-badge">{totalQuantity}</span>}
                 </Link>
+                <Show when="signed-out">
+                    <SignInButton mode="modal">
+                        <button className="icon-button" type="button" aria-label="Anmelden">
+                            <UserIcon />
+                        </button>
+                    </SignInButton>
+                    <SignUpButton mode="modal">
+                        <button className="icon-button" type="button" aria-label="Registrieren">
+                            <UserPlusIcon />
+                        </button>
+                    </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                    <UserButton />
+                </Show>
             </div>
         </header>
     )

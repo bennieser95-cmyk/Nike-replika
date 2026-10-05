@@ -1,3 +1,4 @@
+import {ClerkProvider} from "@clerk/nextjs";
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "../components/CartProvider";
@@ -17,14 +18,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
-        <CartProvider>
+        <ClerkProvider>
+          <CartProvider>
           <LikedProvider>
-            <a className="skip-link" href="#main-content">Zum Inhalt</a>
-            <Navbar />
-            <div id="main-content" className="site-content" tabIndex={-1}>{children}</div>
-            <Footer />
+          <a className="skip-link" href="#main-content">Zum Inhalt</a>
+          <Navbar />
+          <div id="main-content" className="site-content" tabIndex={-1}>{children}</div>
+          <Footer />
           </LikedProvider>
-        </CartProvider>
+          </CartProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

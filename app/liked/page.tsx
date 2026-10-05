@@ -12,7 +12,6 @@ export default function LikedPage() {
         <main className="page-shell">
             <header className="page-heading liked-heading">
                 <div><p className="eyebrow">FÜR SPÄTER. FÜR DICH.</p><h1>DEINE LIKES.</h1></div>
-                <p>Deine Favoriten an einem Ort. Gespeichert in diesem Browser – ganz ohne Konto.</p>
             </header>
             {!persistenceAvailable && (
                 <p role="status" className="mb-6">Dein Browser erlaubt das Speichern gerade nicht. Deine Likes bleiben nur bis zum Neuladen erhalten.</p>

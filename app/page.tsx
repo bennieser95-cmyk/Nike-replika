@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main className="page-shell home-page">
       <header className="home-heading">
-        <div className="heading-kicker"><span className="eyebrow">Für alles, was dich bewegt.</span><span className="edition-label">EVERYDAY ATHLETES / VOL. 01</span></div>
+        <div className="heading-kicker"><span className="eyebrow">Für alles, was dich bewegt.</span></div>
         <h1>MOVE YOUR<br className="mobile-break" /> OWN WAY<span className="orange-dot">.</span></h1>
         <div className="heading-bottom"><p>Kein richtig. Kein falsch. Nur dein nächster Schritt.</p><Link className="text-link" href="/shop">Deinen Look finden <span aria-hidden="true">↗</span></Link></div>
       </header>

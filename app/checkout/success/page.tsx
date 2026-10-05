@@ -6,14 +6,17 @@ const SuccessPage = async ({ searchParams }: PageProps<"/checkout/success">) => 
     const { session_id } = await searchParams
 
     let paid = false
-    let email: string | null = null
+    let pending = false
     let totalInCents: number | null = null
 
     if (typeof session_id === "string" && session_id.startsWith("cs_")) {
         try {
-            const session = await getStripe().checkout.sessions.retrieve(session_id)
-            paid = session.payment_status === "paid"
-            email = session.customer_details?.email ?? null
+            const session = await getStripe().checkout.sessions.retrieve(session_id, { expand: ["payment_intent"] })
+            paid = session.payment_status === "paid" ||
+                (session.payment_status === "no_payment_required" && session.status === "complete" && session.amount_total === 0)
+            const intent = typeof session.payment_intent === "object" ? session.payment_intent : null
+            pending = !paid && session.status === "complete" &&
+                intent?.status !== "requires_payment_method" && intent?.status !== "canceled"
             totalInCents = session.amount_total
         } catch (error) {
             console.error("Stripe Session konnte nicht geladen werden:", error)
@@ -32,7 +35,11 @@ const SuccessPage = async ({ searchParams }: PageProps<"/checkout/success">) => 
                             {totalInCents !== null && <> über <strong>{formatPrice(totalInCents)}</strong></>} war
                             erfolgreich.
                         </p>
-                        {email && <p className="text-gray-600">Eine Bestätigung geht an {email}.</p>}
+                    </>
+                ) : pending ? (
+                    <>
+                        <h1 className="text-3xl font-bold">Zahlung wird verarbeitet</h1>
+                        <p>Deine Zahlung ist noch ausstehend. Bitte starte keine zweite Zahlung.</p>
                     </>
                 ) : (
                     <>

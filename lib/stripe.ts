@@ -12,7 +12,7 @@ export const getStripe = () => {
         throw new Error("STRIPE_SECRET_KEY ist nicht gesetzt. Siehe Doc.md -> Stripe einrichten.")
     }
     if (!stripeClient) {
-        stripeClient = new Stripe(secretKey)
+        stripeClient = new Stripe(secretKey, { timeout: 15000, maxNetworkRetries: 2 })
     }
     return stripeClient
 }

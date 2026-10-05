@@ -1,7 +1,9 @@
 import type { NextRequest } from "next/server"
 import type Stripe from "stripe"
+import { auth } from "@clerk/nextjs/server"
 import { CURRENCY, MAX_QUANTITY_PER_ITEM, getProductById } from "../../../lib/products"
 import { getStripe } from "../../../lib/stripe"
+import { CHECKOUT_APP } from "../../../lib/orders"
 
 type CheckoutRequestBody = {
     items?: { productId?: unknown; quantity?: unknown }[]
@@ -53,6 +55,9 @@ export async function POST(request: NextRequest) {
         })
     }
 
+    const { userId } = await auth()
+    const metadata = { app: CHECKOUT_APP, ...(userId ? { userId } : {}) }
+
     try {
         const session = await getStripe().checkout.sessions.create({
             mode: "payment",
@@ -61,6 +66,8 @@ export async function POST(request: NextRequest) {
             cancel_url: `${siteUrl}/checkout/cancel`,
             shipping_address_collection: { allowed_countries: ["DE", "AT", "CH"] },
             locale: "de",
+            metadata,
+            payment_intent_data: { metadata },
         })
 
         if (!session.url) {

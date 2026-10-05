@@ -30,7 +30,7 @@ const Card = ({ productId, name, subtitle, status, price, image, onAddToCart }: 
     }, [justAdded])
 
     const handleAddToCart = () => {
-        if (atLimit || (!onAddToCart && !productId)) return
+        if (!cartLoaded || atLimit || (!onAddToCart && !productId)) return
         if (onAddToCart) {
             onAddToCart()
         } else if (productId) {
@@ -51,7 +51,9 @@ const Card = ({ productId, name, subtitle, status, price, image, onAddToCart }: 
                 />
                 {status && <span className="product-badge">{status}</span>}
                 {productId && (
-                    <button className="like-button" type="button" disabled={!isLoaded}
+                    // isLoaded wird erst nach dem Mount gesetzt; toggleLike() prüft es selbst,
+                    // daher hier nicht über "disabled" abbilden (verursacht sonst Hydration-Mismatch).
+                    <button className="like-button" type="button"
                         aria-label={`${name} ${liked ? "aus der Merkliste entfernen" : "merken"}`}
                         aria-pressed={liked} onClick={() => toggleLike(productId)}>
                         <HeartIcon filled={liked} />
@@ -68,7 +70,9 @@ const Card = ({ productId, name, subtitle, status, price, image, onAddToCart }: 
             <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={!cartLoaded || atLimit || (!productId && !onAddToCart)}
+                // cartLoaded wird erst nach dem Mount gesetzt; handleAddToCart() prüft es selbst,
+                // daher hier nicht über "disabled" abbilden (verursacht sonst Hydration-Mismatch).
+                disabled={atLimit || (!productId && !onAddToCart)}
                 className="card-cart-button"
                 aria-label={`${name}: ${atLimit ? "Maximale Menge im Warenkorb" : "In den Warenkorb"}`}
             >
