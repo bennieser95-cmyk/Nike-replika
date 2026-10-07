@@ -1,0 +1,506 @@
+[
+  {
+    "id": "column.public.orders.customerName",
+    "label": "Add column \"customerName\" to \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "customerName",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"customerName\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "customerName"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"customerName\"",
+        "sql": "ALTER TABLE \"public\".\"orders\" ADD COLUMN \"customerName\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"customerName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "customerName"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.orders.customerPhone",
+    "label": "Add column \"customerPhone\" to \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "customerPhone",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"customerPhone\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "customerPhone"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"customerPhone\"",
+        "sql": "ALTER TABLE \"public\".\"orders\" ADD COLUMN \"customerPhone\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"customerPhone\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "customerPhone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.balanceCurrency",
+    "label": "Add column \"balanceCurrency\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "balanceCurrency",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"balanceCurrency\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "balanceCurrency"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"balanceCurrency\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"balanceCurrency\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"balanceCurrency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "balanceCurrency"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.cardBrand",
+    "label": "Add column \"cardBrand\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cardBrand",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cardBrand\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "cardBrand"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"cardBrand\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"cardBrand\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cardBrand\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "cardBrand"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.cardLast4",
+    "label": "Add column \"cardLast4\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cardLast4",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cardLast4\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "cardLast4"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"cardLast4\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"cardLast4\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cardLast4\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "cardLast4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.failureCode",
+    "label": "Add column \"failureCode\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "failureCode",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"failureCode\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "failureCode"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"failureCode\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"failureCode\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"failureCode\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "failureCode"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.failureMessage",
+    "label": "Add column \"failureMessage\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "failureMessage",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"failureMessage\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "failureMessage"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"failureMessage\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"failureMessage\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"failureMessage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "failureMessage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.feeInCents",
+    "label": "Add column \"feeInCents\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "feeInCents",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"feeInCents\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "feeInCents"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"feeInCents\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"feeInCents\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"feeInCents\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "feeInCents"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.netInCents",
+    "label": "Add column \"netInCents\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "netInCents",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"netInCents\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "netInCents"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"netInCents\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"netInCents\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"netInCents\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "netInCents"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.paymentMethodType",
+    "label": "Add column \"paymentMethodType\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "paymentMethodType",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"paymentMethodType\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "paymentMethodType"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"paymentMethodType\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"paymentMethodType\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"paymentMethodType\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "paymentMethodType"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.receiptNumber",
+    "label": "Add column \"receiptNumber\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "receiptNumber",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"receiptNumber\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "receiptNumber"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"receiptNumber\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"receiptNumber\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"receiptNumber\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "receiptNumber"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.payments.receiptUrl",
+    "label": "Add column \"receiptUrl\" to \"payments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "receiptUrl",
+        "table": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"receiptUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "receiptUrl"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"receiptUrl\"",
+        "sql": "ALTER TABLE \"public\".\"payments\" ADD COLUMN \"receiptUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"receiptUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "payments",
+          "receiptUrl"
+        ]
+      }
+    ]
+  }
+]

@@ -1,21 +1,52 @@
-import { Roboto } from "next/font/google";
-
-const roboto = Roboto({ weight: "700", subsets: ["latin"] });
+"use client"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs"
+import { useCart } from "./CartProvider"
+import { useLiked } from "./LikedProvider"
+import { BagIcon, HeartIcon, UserIcon, UserPlusIcon } from "./Icons"
 
 const Navbar = () => {
-    return (
-        <>
-            <nav className="fixed top-0 left-0 w-full h-16 z-50 bg-white text-2xl flex items-center">
-                <div className={`flex gap-1.5 justify-center items-center font-bold w-full ${roboto.className}`}>
-                    <a href="/">Home</a>
-                    <a href="/shop">Shop</a>
-                    <a href="/explore">Explore</a>
-                    <a href="/collections">Collections</a>
+    const { totalQuantity } = useCart()
+    const { likedIds } = useLiked()
+    const pathname = usePathname()
 
-                </div>
+    return (
+        <header className="site-header">
+            <Link className="brand" href="/" aria-label="Nike Replika – Startseite">
+                <span className="brand-mark" aria-hidden="true">↗</span> NIKE REPLIKA
+            </Link>
+            <nav className="main-nav" aria-label="Hauptnavigation">
+                {[["/", "Home"], ["/shop", "Shop"], ["/collections", "Collections"], ["/explore", "Explore"]].map(([href, label]) => (
+                    <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+                ))}
             </nav>
-            <div className="h-16" />
-        </>
+            <div className="header-actions">
+                <Link className="icon-button" href="/liked" aria-label={`Merkliste (${likedIds.length} Produkte)`}>
+                    <HeartIcon />
+                    {likedIds.length > 0 && <span className="count-badge">{likedIds.length}</span>}
+                </Link>
+                <Link className="icon-button" href="/cart" aria-label={`Warenkorb (${totalQuantity} Artikel)`}>
+                    <BagIcon />
+                    {totalQuantity > 0 && <span className="count-badge">{totalQuantity}</span>}
+                </Link>
+                <Show when="signed-out">
+                    <SignInButton mode="modal">
+                        <button className="icon-button" type="button" aria-label="Anmelden">
+                            <UserIcon />
+                        </button>
+                    </SignInButton>
+                    <SignUpButton mode="modal">
+                        <button className="icon-button" type="button" aria-label="Registrieren">
+                            <UserPlusIcon />
+                        </button>
+                    </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                    <UserButton />
+                </Show>
+            </div>
+        </header>
     )
 }
 
