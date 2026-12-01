@@ -14,7 +14,7 @@ const Navbar = () => {
     return (
         <header className="site-header">
             <Link className="brand" href="/" aria-label="Nike Replika – Startseite">
-                <span className="brand-mark" aria-hidden="true">↗</span> NIKE REPLIKA
+                <span className="brand-mark" aria-hidden="true">↗</span> STUDIO MOTION
             </Link>
             <nav className="main-nav" aria-label="Hauptnavigation">
                 {[["/", "Home"], ["/shop", "Shop"], ["/collections", "Collections"], ["/explore", "Explore"]].map(([href, label]) => (
