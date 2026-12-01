@@ -133,7 +133,7 @@ export default function ShopCatalog({ initialCategory }: { initialCategory: Cata
                                         <Link className="shop-promo" href="/collections#studio-motion">
                                             <Image src="/products/editorial/studio.jpg" alt="Studio Motion im Detail"
                                                 fill sizes="(max-width: 600px) 100vw, 40vw" className="object-cover" />
-                                            <div><span className="eyebrow">STUDIO / 01</span><h2>DEIN TEMPO.<br />DEIN LOOK.</h2><span>Studio Motion entdecken ↗</span></div>
+                                            <div><span className="eyebrow">STUDIO / 01</span><h2>DEIN TEMPO.<br />DEIN LOOK.</h2><span>Studio entdecken ↗</span></div>
                                         </Link>
                                     )}
                                 </Fragment>

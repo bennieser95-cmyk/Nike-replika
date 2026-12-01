@@ -15,7 +15,7 @@ export default function Collections() {
       <div className="campaign-grid">
         <Link href="#studio-motion" className="image-tile collection-campaign">
           <Image src="/products/Studio Motion/4.jpg" alt="Studio Motion Zipper im sportlichen Look" fill preload sizes="(max-width: 700px) 100vw, 66vw" />
-          <div className="campaign-topline"><span>01 / STUDIO MOTION</span><span aria-hidden="true">↗</span></div>
+          <div className="campaign-topline"><span>01 / STUDIO </span><span aria-hidden="true">↗</span></div>
           <div className="tile-copy"><p className="eyebrow">Komfort, der weitergeht.</p><h2>OFF DUTY.<br />ON POINT.</h2><span className="tile-link">Die Kollektion shoppen <span aria-hidden="true">↓</span></span></div>
         </Link>
         <Link href="/shop?category=shop" className="sneaker-campaign">
