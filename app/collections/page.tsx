@@ -27,7 +27,7 @@ export default function Collections() {
       </div>
 
       <section className="editorial-section" id="studio-motion" aria-labelledby="studio-title">
-        <div className="section-heading"><div><p className="eyebrow">Sechs Pieces. Unendlich viele Tage.</p><h2 id="studio-title">STUDIO MOTION.</h2><p className="muted">Vom ersten Kaffee bis zum letzten Plan. Mach es dir leicht.</p></div><span className="item-count">{products.length} Produkte</span></div>
+        <div className="section-heading"><div><p className="eyebrow">Sechs Pieces. Unendlich viele Tage.</p><h2 id="studio-title">STUDIO.</h2><p className="muted">Vom ersten Kaffee bis zum letzten Plan. Mach es dir leicht.</p></div><span className="item-count">{products.length} Produkte</span></div>
         <div className="product-grid">
           {products.map((product) => <Card key={product.id} productId={product.id} name={product.name} subtitle="Studio Motion · Everyday Essentials" price={formatPrice(product.priceInCents)} image={product.image} />)}
         </div>
