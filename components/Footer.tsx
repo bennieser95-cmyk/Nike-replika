@@ -28,6 +28,12 @@ export default function Footer() {
                         <Link href="/shop">Weiter shoppen</Link>
                         <p>Preise in EUR.</p>
                     </nav>
+                    <nav aria-label="Rechtliches im Footer">
+                        <h3>RECHTLICHES</h3>
+                        <Link href="/agb">AGB</Link>
+                        <Link href="/impressum">Impressum</Link>
+                        <Link href="/datenschutz">Datenschutz</Link>
+                    </nav>
                 </div>
                 <div className="footer-bottom"><span>Deutschland / Deutsch</span><span>NIKE REPLIKA · Demo-Shop, kein offizieller Nike-Shop.</span></div>
             </div>
