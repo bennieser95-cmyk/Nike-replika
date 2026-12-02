@@ -1,5 +1,7 @@
 # Nike-replika
 
+> **Stripe-Testmodus:** Der Stripe-Checkout ist integriert und kann getestet werden, echte Zahlungen werden in diesem Demo-Projekt nicht abgewickelt. Verwende ausschließlich einen Stripe-Testschlüssel (`sk_test_...`) und niemals Live-Schlüssel oder echte Zahlungsdaten. Als erfolgreiche Testkarte kannst du `4242 4242 4242 4242` verwenden (Ablaufdatum in der Zukunft, beliebiger CVC und beliebige Postleitzahl).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

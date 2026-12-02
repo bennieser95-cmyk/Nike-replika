@@ -186,7 +186,7 @@ a.image-tile:hover > img { transform: scale(1.025); }
 .liked-heading .button { flex-shrink: 0; margin-bottom: 6px; }
 .liked-heading ~ .product-grid { margin-bottom: 70px; }
 .site-footer { background: #151515; color: #fff; padding: 49px 0 22px; }
-.footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 43px; }
+.footer-grid { display: grid; grid-template-columns: 2.2fr repeat(4, 1fr); gap: 36px; padding-bottom: 43px; }
 .footer-grid h2 { font-family: var(--heading-font); font-size: 39px; font-weight: 900; line-height: 1; letter-spacing: -.7px; margin: 24px 0 13px; }
 .footer-grid p { font-size: 10px; color: #a3a3a3; line-height: 1.8; max-width: 250px; }
 .footer-grid nav { display: flex; flex-direction: column; gap: 12px; padding-top: 11px; }
@@ -220,7 +220,7 @@ a.image-tile:hover > img { transform: scale(1.025); }
   .collection-campaign, .explore-lead, .explore-studio { min-height: 470px; }
   .explore-style > div:first-child, .explore-quote { padding: 25px; }
   .explore-style { min-height: 320px; }
-  .footer-grid { grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 22px; }
+  .footer-grid { grid-template-columns: 1.7fr repeat(4, 1fr); gap: 22px; }
   .field-note { grid-template-columns: 40px 1fr 1.2fr; gap: 22px; }
 }
 
